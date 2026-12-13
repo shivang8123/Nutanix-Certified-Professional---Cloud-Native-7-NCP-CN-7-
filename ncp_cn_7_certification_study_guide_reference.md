@@ -14,7 +14,6 @@
 * **Certification:** Nutanix Certified Professional - Cloud Native 7 (NCP-CN 7)
 * **Issuing Organization:** Nutanix
 * **Issue Date:** December 10, 2026
-* **Expiration Date:** December 09, 2029
 * **Credly Verification:** [Verify Credential on Credly](https://www.credly.com/go/Zwa7YZS1)
 
 ---
@@ -43,7 +42,6 @@ The **NCP-CN 7** certification validates your ability to deploy, configure, opti
 | **Exam Name** | Nutanix Certified Professional - Cloud Native (NCP-CN 7) |
 | **Number of Questions** | 75 Multiple-Choice & Multiple-Response Questions |
 | **Duration** | 120 Minutes |
-| **Passing Score** | 3000 (on a scaled range of 1000–6000) |
 | **Primary Product Focus** | Nutanix Kubernetes Platform (NKP), Kommander, Cluster API (CAPI) |
 | **Validity Period** | 3 Years |
 
@@ -266,10 +264,15 @@ kubectl get clusters,machines,kubeadmcontrolplane,machinedeployments -A
 ## 💡 Exam Strategy & Preparation Tips
 
 1. **Master the CAPI Workflow:** Know the exact sequence of provisioning: *Bastion Host $\rightarrow$ Bootstrap Cluster (KinD) $\rightarrow$ Target Management Cluster $\rightarrow$ Pivot CAPI Resources (`--self-managed`) $\rightarrow$ Delete Bootstrap Cluster*.
+
 2. **Understand Kommander Hierarchy:** Be crystal clear on the hierarchy and relationship between **Management Cluster $\rightarrow$ Workspaces $\rightarrow$ Attached/Workload Clusters $\rightarrow$ Projects $\rightarrow$ Namespaces**.
+
 3. **Know Detach vs. Delete:** Expect scenario questions asking how to remove an EKS/AKS or workload cluster from NKP governance *without* causing application downtime (Answer: **Detach**, never Delete).
+
 4. **Storage & CSI Distinctions:** Remember when to use **Nutanix Volumes** (`ReadWriteOnce` block storage for databases/stateful sets) vs. **Nutanix Files** (`ReadWriteMany` shared storage across multiple pods) vs. **Nutanix Objects** (S3-compatible object storage for Velero backups and Loki log retention).
+
 5. **CLI Flag Awareness:** Familiarize yourself with `nkp` subcommands (`create`, `upgrade`, `scale`, `attach`, `detach`, `push`, `install`, `get`) and the `--dry-run -o yaml` pattern for customizing deployments.
+
 6. **Read Scenario Stems Carefully:** Many NCP-CN questions present real-world troubleshooting or architectural constraints (e.g., air-gapped environments, multi-team isolation, GPU/custom node pools). Eliminate options that violate the constraint first.
 
 ---
